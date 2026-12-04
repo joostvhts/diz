@@ -17,7 +17,7 @@ dependencies:
   http: ^1.6.0
   # Flutter's Material widgets. They moved out of the SDK in Flutter 3.47;
   # `package:flutter/material.dart` is deprecated.
-  material_ui: ^1.11.1
+  material_ui: ^1.12.0
   shared_preferences: ^2.5.6
 
 dev_dependencies:
