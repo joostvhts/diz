@@ -13,7 +13,7 @@
 # The Dart image is pinned by tag and digest, written out in both FROM lines
 # (build and runtime must match). Dependabot only updates literal FROM lines,
 # and bumps both in one PR.
-FROM --platform=$BUILDPLATFORM dart:3.14.0@sha256:c78970229c8944bd6076caf4e5977ef569ba66750d301a2149f63b41a6725cec AS build
+FROM --platform=$BUILDPLATFORM dart:3.14.1@sha256:03af67a8d531455f8389a37a5cc58db468406d85e4cbb14d320aa4dabb030c70 AS build
 ARG TARGETARCH
 WORKDIR /src
 
@@ -41,7 +41,7 @@ RUN case "$TARGETARCH" in \
 
 # Shared libraries (glibc etc.) for the *target* architecture. Nothing runs in
 # this stage, so cross-building needs no emulation here either.
-FROM dart:3.14.0@sha256:c78970229c8944bd6076caf4e5977ef569ba66750d301a2149f63b41a6725cec AS runtime
+FROM dart:3.14.1@sha256:03af67a8d531455f8389a37a5cc58db468406d85e4cbb14d320aa4dabb030c70 AS runtime
 
 FROM scratch
 LABEL org.opencontainers.image.title="diz-bridge" \
